@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentMemory",
+  "type": "object",
+  "required": ["id", "type", "content", "timestamp", "source"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^mem_[a-z0-9]+$" },
+    "type": { "type": "string", "enum": ["observation", "decision", "fact", "preference", "lesson"] },
+    "content": { "type": "string", "maxLength": 10000 },
+    "context": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "source": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "relationships": { "type": "array", "items": { "type": "string" } },
+    "access": { "type": "array", "items": { "type": "string" } },
+    "version": { "type": "integer", "minimum": 1 }
+  }
+}
